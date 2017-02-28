@@ -18,3 +18,11 @@ open 144.32.175.214
 user root
 put test.elf
 ```
+
+### To reset in XSDB
+
+```
+connect -port 12345
+targets 4
+rst -srst
+```
