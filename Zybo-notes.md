@@ -48,6 +48,8 @@ petalinux-config --get-hw-description=/home/matzipan/Workspace/project/zynq-slam
 
 #### No bsp
 ```
+source /media/matzipan/Xilinx/software/petalinux/settings.sh
+
 petalinux-create -t project -n zybo --template zybo
 ```
 Build uboot from https://github.com/Digilent/u-boot-digilent-dev/tree/master-next according to http://www.instructables.com/id/Embedded-Linux-Tutorial-Zybo/:
