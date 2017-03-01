@@ -32,8 +32,7 @@ rst -srst
 First, export hardware in Vivado. 
 
 ```
-git clone https://github.com/Digilent/petalinux-bsps.git
-mv petalinux-bsps petalinux-zybo-bsps
+git clone https://github.com/Digilent/petalinux-bsps.git petalinux-zybo-bsps
 # To install a bsp
 petalinux-create -t project -s ../petalinux-zybo-bsps/releases/Digilent-Zybo-Linux-BD-v2015.4.bsp
 # To create a petalinux project
