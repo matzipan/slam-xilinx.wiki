@@ -52,6 +52,10 @@ source /media/matzipan/Xilinx/software/petalinux/settings.sh
 
 petalinux-create -t project -n zybo --template zybo
 ```
+To import the hardware configuration, the option should point to the Vivado exported hardware directory"
+```
+petalinux-config --get-hw-description=/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk
+```
 Build uboot from https://github.com/Digilent/u-boot-digilent-dev/tree/master-next according to http://www.instructables.com/id/Embedded-Linux-Tutorial-Zybo/:
 ```
 make CROSS_COMPILE=arm-xilinx-linux-gnueabi- zynq_zybo_config
