@@ -43,13 +43,20 @@ mkdir hw-description && mkdir configs
 cd ..
 # To import the hardware configuration, the option should point to the Vivado exported hardware directory
 petalinux-config --get-hw-description=/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk
-
-
-petalinux-create -t project -n zybo --template zybo
-Build uboot from https://github.com/Digilent/u-boot-digilent-dev/tree/master-next according to http://www.instructables.com/id/Embedded-Linux-Tutorial-Zybo/ 
-Place uboot elf in /components/ext_sources/
-
-In petalinux-config, under "linux Components Selection", select (X) ext-local-src  for uboot, and enter ${TOPDIR}/../components/ext_sources/<MY-U-BOOT> for  "External u-boot local source settings --->"
-
-
 ```
+
+
+#### No bsp
+```
+petalinux-create -t project -n zybo --template zybo
+```
+Build uboot from https://github.com/Digilent/u-boot-digilent-dev/tree/master-next according to http://www.instructables.com/id/Embedded-Linux-Tutorial-Zybo/:
+```
+make CROSS_COMPILE=arm-xilinx-linux-gnueabi- zynq_zybo_config
+make CROSS_COMPILE=arm-xilinx-linux-gnueabi-
+```
+Place uboot elf in `/components/ext_sources/`
+
+In petalinux-config, under `linux Components Selection`, select `(X) ext-local-src  for uboot`, and enter `${TOPDIR}/../components/ext_sources/<MY-U-BOOT>` for  `External u-boot local source settings --->`
+
+arm-xilinx-linux-gnueabi-
