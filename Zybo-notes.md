@@ -42,36 +42,10 @@ mkdir project-spec && cd project-spec
 mkdir hw-description && mkdir configs
 cd ..
 # To import the hardware configuration, the option should point to the Vivado exported hardware directory
-petalinux-config --get-hw-description=/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk
-```
+petalinux-config --get-hw-description=/home/matzipan/Work
 
-
-#### No bsp
-```
-source /media/matzipan/Xilinx/software/petalinux/settings.sh
-
-petalinux-create -t project -n zybo --template zybo
-```
-To import the hardware configuration, the option should point to the Vivado exported hardware directory"
-```
-petalinux-config --get-hw-description=/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk
-petalinux-config -c kernel
-petalinux-config -c rootfs
-```
-Build uboot from https://github.com/Digilent/u-boot-digilent-dev/tree/master-next according to http://www.instructables.com/id/Embedded-Linux-Tutorial-Zybo/:
-```
-make CROSS_COMPILE=arm-xilinx-linux-gnueabi- zynq_zybo_config
-make CROSS_COMPILE=arm-xilinx-linux-gnueabi-
-```
-Place uboot elf in `/components/ext_sources/`
-
-In petalinux-config, under `linux Components Selection`, select `(X) ext-local-src  for uboot`, and enter `${TOPDIR}/../components/ext_sources/<MY-U-BOOT>` for  `External u-boot local source settings --->`
+### Cross compile zmq
 
 ```
-arm-xilinx-linux-gnueabi-
+./configure  --host=arm-xilinx-linux-gnueabi --prefix=/media/matzipan/Xilinx/project/rootfs/ PKG_CONFIG_PATH=/media/matzipan/Xilinx/project/rootfs/lib/pkgconfig CPPFLAGS=-I/media/matzipan/Xilinx/project/rootfs/include LDFLAGS=-L/media/matzipan/Xilinx/project/rootfs/lib
 ```
-
-```
-source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh
-```
-
