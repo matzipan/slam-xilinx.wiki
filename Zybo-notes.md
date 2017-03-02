@@ -67,4 +67,7 @@ Place uboot elf in `/components/ext_sources/`
 
 In petalinux-config, under `linux Components Selection`, select `(X) ext-local-src  for uboot`, and enter `${TOPDIR}/../components/ext_sources/<MY-U-BOOT>` for  `External u-boot local source settings --->`
 
-arm-xilinx-linux-gnueabi-
+```arm-xilinx-linux-gnueabi-```
+
+```source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh```
+
