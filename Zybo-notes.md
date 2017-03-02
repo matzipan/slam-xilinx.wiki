@@ -52,3 +52,10 @@ petalinux-config --get-hw-description=/home/matzipan/Work
 
 make && make install
 ```
+
+### Cross compile backend
+```
+source /media/matzipan/Xilinx/software/SDK/2016.2/settings.sh
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../crosscompile-arm.cmake --target slam-backend
+make
+```
