@@ -43,6 +43,7 @@ mkdir hw-description && mkdir configs
 cd ..
 # To import the hardware configuration, the option should point to the Vivado exported hardware directory
 petalinux-config --get-hw-description=/home/matzipan/Work
+```
 
 ### Cross compile zmq
 
