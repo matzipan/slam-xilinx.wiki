@@ -65,3 +65,6 @@ make
 mkdir /simulator
 mount -t tmpfs -o size=50m tmpfs /simulator
 ```
+
+### Toolchain
+`arm-xilinx-linux-gnueabi-`
