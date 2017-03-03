@@ -59,3 +59,9 @@ source /media/matzipan/Xilinx/software/SDK/2016.2/settings.sh
 cmake -DCMAKE_TOOLCHAIN_FILE=../crosscompile-zynq.cmake -DROOTFS=/media/matzipan/Xilinx/project/rootfs -DBUILD_GUI=off ..
 make
 ```
+
+### Get a decently sized partition
+```
+mkdir /simulator
+mount -t tmpfs -o size=50m tmpfs /simulator
+```
