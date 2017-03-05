@@ -5,6 +5,26 @@
   * http://www.wiki.xilinx.com/Build+and+Modify+a+Rootfs
   * http://www.wiki.xilinx.com/Build+U-Boot
 
+# Build U-Boot bootloader
+* Use the [Xilinx U-Boot branch](https://github.com/Xilinx/u-boot-xlnx).
+* Under Ubuntu you'll need to install the `device-tree-compiler` package.
+```
+make zynq_zybo_config
+make 
+```
+
+# Build Linux
+* Use the [Xilinx Linux branch](https://github.com/Xilinx/linux-xlnx), it has extra drivers and functions which haven't been merged in mainline. 
+```
+export PATH=<path to u-boot-xlnx>/tools:$PATH 
+export ARCH=arm
+export UIMAGE_LOADADDR=0x2080000
+export LOADADDR=0x2080000
+export CROSS_COMPILE="arm-xilinx-linux-gnueabi-"
+make xilinx_zynq_defconfig
+make uImage
+```
+
 # Build RootFS
  * Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh`
  * [Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
@@ -176,18 +196,4 @@ export PS1="\e[0;31m>\e[m "
 if [ ! -z ${SSH_TTY} ]; then
    export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 fi
-```
-# Build U-Boot bootloader
-* Use the [Xilinx U-Boot branch](https://github.com/Xilinx/u-boot-xlnx).
-
-# Build Linux
-* Use the [Xilinx Linux branch](https://github.com/Xilinx/linux-xlnx), it has extra drivers and functions which haven't been merged in mainline. 
-```
-export PATH=<path to u-boot-xlnx>/tools:$PATH
-export ARCH=arm
-export UIMAGE_LOADADDR=0x2080000
-export LOADADDR=0x2080000
-export CROSS_COMPILE="arm-xilinx-linux-gnueabi-"
-make xilinx_zynq_defconfig
-make uImage
 ```
