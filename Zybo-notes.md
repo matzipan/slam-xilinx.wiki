@@ -233,3 +233,17 @@ if [ ! -z ${SSH_TTY} ]; then
    export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 fi
 ```
+## Build U-Boot bootloader
+* Use the [Xilinx U-Boot branch](https://github.com/Xilinx/u-boot-xlnx).
+
+## Build Linux
+* Use the [Xilinx Linux branch](https://github.com/Xilinx/linux-xlnx), it has extra drivers and functions which haven't been merged in mainline. 
+```
+export PATH=<path to u-boot-xlnx>/tools:$PATH
+export ARCH=arm
+export UIMAGE_LOADADDR=0x2080000
+export LOADADDR=0x2080000
+export CROSS_COMPILE="arm-xilinx-linux-gnueabi-"
+make xilinx_zynq_defconfig
+make uImage
+```
