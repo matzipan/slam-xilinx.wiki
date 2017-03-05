@@ -27,24 +27,6 @@ targets 4
 rst -srst
 ```
 
-### Petalinux
-
-First, export hardware in Vivado. 
-
-```
-source /media/matzipan/Xilinx/software/petalinux/settings.sh
-source /media/matzipan/Xilinx/software/petalinux/components/yocto/source/arm/environment-setup-cortexa9hf-neon-xilinx-linux-gnueabi 
-source /media/matzipan/Xilinx/software/petalinux/components/yocto/source/arm/layers/poky/oe-init-build-env
-git clone https://github.com/Digilent/petalinux-bsps.git petalinux-zybo-bsps
-# To install a bsp
-petalinux-create -t project -s ../petalinux-zybo-bsps/releases/Digilent-Zybo-Linux-BD-v2015.4.bsp
-mkdir project-spec && cd project-spec
-mkdir hw-description && mkdir configs
-cd ..
-# To import the hardware configuration, the option should point to the Vivado exported hardware directory
-petalinux-config --get-hw-description=/home/matzipan/Work
-```
-
 ### Cross compile backend
 ```
 source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh
