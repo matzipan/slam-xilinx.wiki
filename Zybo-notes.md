@@ -45,17 +45,9 @@ cd ..
 petalinux-config --get-hw-description=/home/matzipan/Work
 ```
 
-### Cross compile zmq
-
-```
-./configure  --host=arm-xilinx-linux-gnueabi --prefix=/media/matzipan/Xilinx/project/rootfs/ PKG_CONFIG_PATH=/media/matzipan/Xilinx/project/rootfs/lib/pkgconfig CPPFLAGS=-I/media/matzipan/Xilinx/project/rootfs/include LDFLAGS=-L/media/matzipan/Xilinx/project/rootfs/lib
-
-make && make install
-```
-
 ### Cross compile backend
 ```
-source /media/matzipan/Xilinx/software/SDK/2016.2/settings.sh
+source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh
 cmake -DCMAKE_TOOLCHAIN_FILE=../crosscompile-zynq.cmake -DROOTFS=/media/matzipan/Xilinx/project/rootfs -DBUILD_GUI=off ..
 make
 ```
@@ -68,3 +60,22 @@ mount -t tmpfs -o size=50m tmpfs /simulator
 
 ### Toolchain
 `arm-xilinx-linux-gnueabi-`
+
+
+
+# Build RootFS
+Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh`
+
+[Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
+
+Note: for simplification, configure to not use /usr for Busybox.
+
+#### Cross compile zmq
+
+```
+./configure  --host=arm-xilinx-linux-gnueabi --prefix=/media/matzipan/Xilinx/project/rootfs/ PKG_CONFIG_PATH=/media/matzipan/Xilinx/project/rootfs/lib/pkgconfig CPPFLAGS=-I/media/matzipan/Xilinx/project/rootfs/include LDFLAGS=-L/media/matzipan/Xilinx/project/rootfs/lib
+
+make && make install
+```
+
+Copy over libstdc++ and 
