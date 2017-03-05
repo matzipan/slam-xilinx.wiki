@@ -42,11 +42,11 @@ make && make install
   *MAKE SURE TO GIVE EXECUTE RIGHTS TO ALL SCRIPTS*
 ### `/etc/fstab`
 ```
-LABEL=/		/		tmpfs	defaults	0 0
-none		/dev/pts	devpts	gid=5,mode=620	0 0
+LABEL=/		/		    tmpfs	defaults	0 0
 none		/proc		proc	defaults	0 0
 none		/sys		sysfs	defaults	0 0
 none		/tmp		tmpfs	defaults	0 0
+none        /app        tmpfs   size=256m   0 0
 ```
 ### `/etc/inittab`
 
