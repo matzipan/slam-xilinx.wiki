@@ -61,8 +61,6 @@ mount -t tmpfs -o size=50m tmpfs /simulator
 ### Toolchain
 `arm-xilinx-linux-gnueabi-`
 
-
-
 # Build RootFS
  * Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh`
  * [Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
@@ -75,8 +73,9 @@ make && make install
 ```
  * [Build GDB server](https://sourceware.org/gdb/wiki/BuildingCrossGDBandGDBserver) 
  * Copy over `libstdc++.so.*`
- * Configure `/etc`:
-    * /etc/fstab
+
+## Configure `/etc`:
+### `/etc/fstab`
 ```
 LABEL=/		/		tmpfs	defaults	0 0
 none		/dev/pts	devpts	gid=5,mode=620	0 0
@@ -84,7 +83,8 @@ none		/proc		proc	defaults	0 0
 none		/sys		sysfs	defaults	0 0
 none		/tmp		tmpfs	defaults	0 0
 ```
-    * /etc/inittab
+### `/etc/inittab`
+
 ```
 ::sysinit:/etc/init.d/rcS
 
@@ -102,7 +102,7 @@ ttyPS0::respawn:-/bin/ash
 
 ::shutdown:/etc/init.d/rcK
 ```
-    * /etc/dhcp/update.sh
+### `/etc/dhcp/update.sh`
 ```
 #!/bin/sh
 
@@ -156,7 +156,7 @@ esac
 
 exit 0
 ```
-    * /etc/init.d/rcS
+### `/etc/init.d/rcS`
 ```
 #!/bin/sh
 
@@ -207,7 +207,7 @@ export PATH=$PATH:/usr/local/bin
 
 echo "rcS Complete"
 ```
-    * /etc/init.d/rcK
+### `/etc/init.d/rcK`
 ```
 #!/bin/sh
 
@@ -218,13 +218,13 @@ umount -a -r
 
 echo "rcK Complete"
 ```
-    * /etc/passwd (password `root`)
+### `/etc/passwd` (password `root`)
 ```
 root:$1$qC.CEbjC$SVJyqm.IG.gkElhaeM.FD0:0:0:root:/app:/bin/sh
 ```
-    * /etc/dropbear/dropbear_dss_host_key
-    * /etc/dropbear/dropbear_rsa_host_key
-    * /etc/profile
+### `/etc/dropbear/dropbear_dss_host_key`
+### `/etc/dropbear/dropbear_rsa_host_key`
+### `/etc/profile`
 ```
 export PS1="\e[0;31m>\e[m "
 
