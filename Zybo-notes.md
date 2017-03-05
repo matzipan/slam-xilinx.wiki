@@ -75,6 +75,7 @@ make && make install
  * Copy over `libstdc++.so.*`
 
 ## Configure `/etc`:
+  *MAKE SURE TO GIVE EXECUTE RIGHTS TO ALL SCRIPTS*
 ### `/etc/fstab`
 ```
 LABEL=/		/		tmpfs	defaults	0 0
@@ -232,4 +233,3 @@ if [ ! -z ${SSH_TTY} ]; then
    export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 fi
 ```
-  * *MAKE SURE TO SET EXECUTE RIGHTS TO ALL SCRIPTS*
