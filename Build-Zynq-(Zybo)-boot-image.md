@@ -1,3 +1,10 @@
+* Always consult the Xilinx wiki:
+  * http://www.wiki.xilinx.com/Build+kernel
+  * http://www.wiki.xilinx.com/Prepare+boot+image
+  * http://www.wiki.xilinx.com/Build+FSBL
+  * http://www.wiki.xilinx.com/Build+and+Modify+a+Rootfs
+  * http://www.wiki.xilinx.com/Build+U-Boot
+
 # Build RootFS
  * Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh`
  * [Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
