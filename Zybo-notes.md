@@ -77,5 +77,6 @@ Note: for simplification, configure to not use /usr for Busybox.
 
 make && make install
 ```
+[Build GDB server](https://sourceware.org/gdb/wiki/BuildingCrossGDBandGDBserver) 
 
-Copy over libstdc++ and 
+Copy over `libstdc++.so.*`
