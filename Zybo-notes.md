@@ -75,3 +75,161 @@ make && make install
 ```
  * [Build GDB server](https://sourceware.org/gdb/wiki/BuildingCrossGDBandGDBserver) 
  * Copy over `libstdc++.so.*`
+ * Configure `/etc`:
+    * /etc/fstab
+```
+LABEL=/		/		tmpfs	defaults	0 0
+none		/dev/pts	devpts	gid=5,mode=620	0 0
+none		/proc		proc	defaults	0 0
+none		/sys		sysfs	defaults	0 0
+none		/tmp		tmpfs	defaults	0 0
+```
+    * /etc/inittab
+```
+::sysinit:/etc/init.d/rcS
+
+# /bin/ash
+# 
+# Start an askfirst shell on the serial ports
+
+ttyPS0::respawn:-/bin/ash
+
+# What to do when restarting the init process
+
+::restart:/sbin/init
+
+# What to do before rebooting
+
+::shutdown:/etc/init.d/rcK
+```
+    * /etc/dhcp/update.sh
+```
+#!/bin/sh
+
+# udhcpc script edited by Tim Riker <Tim@Rikers.org>
+
+[ -z "$1" ] && echo "Error: should be called from udhcpc" && exit 1
+
+RESOLV_CONF="/etc/resolv.conf"
+[ -n "$broadcast" ] && BROADCAST="broadcast $broadcast"
+[ -n "$subnet" ] && NETMASK="netmask $subnet"
+
+case "$1" in
+	deconfig)
+		grep -q -v ip= /proc/cmdline
+		if [ $? -eq 0 ]; then
+			/sbin/ifconfig $interface up
+		fi
+		grep -q -v nfsroot= /proc/cmdline
+		if [ $? -eq 0 ]; then
+			/sbin/ifconfig $interface 0.0.0.0
+		fi
+		if [ -x /usr/sbin/avahi-autoipd ]; then
+			/usr/sbin/avahi-autoipd -k $interface
+		fi
+		;;
+
+	leasefail|nak)
+		if [ -x /usr/sbin/avahi-autoipd ]; then
+			/usr/sbin/avahi-autoipd -wD $interface --no-chroot
+		fi
+		;;
+
+	renew|bound)
+		if [ -x /usr/sbin/avahi-autoipd ]; then
+			/usr/sbin/avahi-autoipd -k $interface
+		fi
+		/sbin/ifconfig $interface $ip $BROADCAST $NETMASK
+
+		if [ -n "$router" ] ; then
+			echo "deleting routers"
+			while route del default gw 0.0.0.0 dev $interface ; do
+				:
+			done
+
+			for i in $router ; do
+				route add default gw $i dev $interface
+			done
+		fi
+		;;
+esac
+
+exit 0
+```
+    * /etc/init.d/rcS
+```
+#!/bin/sh
+
+echo "Starting rcS..."
+
+echo "++ Mounting filesystem"
+hostname "zybo-rts"
+
+echo "++ Mounting filesystem"
+mount -a
+
+echo "++ Setting up mdev"
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+mdev -s
+
+echo "++ Setting up pts"
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+
+echo "++ Configure static IP 144.32.175.214"
+ifconfig eth0 down
+ifconfig eth0 144.32.175.214 up
+udhcpc -b -s /etc/dhcp/update.sh
+
+echo "++ Starting telnet daemon"
+telnetd -l /bin/sh
+
+echo "++ Starting http daemon"
+httpd -h /var/www
+
+echo "++ Starting ftp daemon"
+tcpsvd 0:21 ftpd ftpd -w /&
+
+echo "++ Starting dropbear (ssh) daemon"
+dropbear
+
+echo "++ Exporting LEDs & SWs"
+for i in 0 1 2 3; 
+do
+	sw=$(($i+252));
+	led=$(($i+244));
+	echo $sw > /sys/class/gpio/export;
+	echo $led > /sys/class/gpio/export;
+	echo out > /sys/class/gpio/gpio$led/direction;
+done;
+
+export PATH=$PATH:/usr/local/bin
+
+echo "rcS Complete"
+```
+    * /etc/init.d/rcK
+```
+#!/bin/sh
+
+echo "Starting rcK..."
+
+echo "  ++ Unmounting filesystem"
+umount -a -r
+
+echo "rcK Complete"
+```
+    * /etc/passwd (password `root`)
+```
+root:$1$qC.CEbjC$SVJyqm.IG.gkElhaeM.FD0:0:0:root:/app:/bin/sh
+```
+    * /etc/dropbear/dropbear_dss_host_key
+    * /etc/dropbear/dropbear_rsa_host_key
+    * /etc/profile
+```
+export PS1="\e[0;31m>\e[m "
+
+if [ ! -z ${SSH_TTY} ]; then
+   export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+fi
+```
+  * *MAKE SURE TO SET EXECUTE RIGHTS TO ALL SCRIPTS*
