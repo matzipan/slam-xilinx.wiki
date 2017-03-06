@@ -18,6 +18,10 @@ make menuconfig
 * In `menuconfig`, enable Boot Media > Support for booting from QSPI flash.
 
 ```
+export ARCH=arm
+export UIMAGE_LOADADDR=0x2080000
+export LOADADDR=0x2080000
+export CROSS_COMPILE="arm-xilinx-linux-gnueabi-"
 make 
 ```
 
