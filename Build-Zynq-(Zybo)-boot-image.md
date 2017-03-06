@@ -4,6 +4,7 @@
   * http://www.wiki.xilinx.com/Build+FSBL
   * http://www.wiki.xilinx.com/Build+and+Modify+a+Rootfs
   * http://www.wiki.xilinx.com/Build+U-Boot
+* [Info on kernel image vs zImage vs uImage](http://stackoverflow.com/questions/22322304/image-vs-zimage-vs-uimage)
 * Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh` for the `arm-xilinx-linux-gnueabi` GCC toolchain. The `arm-linux-gnueabihf` can be used as a replacement.
 
 
