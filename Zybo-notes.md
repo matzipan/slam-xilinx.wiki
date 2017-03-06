@@ -43,3 +43,8 @@ mount -t tmpfs -o size=50m tmpfs /simulator
 ### Toolchain
 `arm-xilinx-linux-gnueabi-`
 
+
+### XMD connect command
+```
+connect arm hw -cable type xilinx_tcf url TCP:localhost:12345
+```
