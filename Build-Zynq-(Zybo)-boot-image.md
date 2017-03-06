@@ -254,8 +254,14 @@ the_ROM_image:
 }
 ```
 
+### The GUI way
 In Xilinx SDK, select Xilinx Tools > Create Boot Image, and import the `bif` file created above. Select 
 an output path and then Create Image. 
+
+### The command line way
+```
+bootgen -image linux.bif -arch zynq -o /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -w on
+```
 
 # Flash the binary to QSPI flash
 The QSPI flash has a size of 16 MB, so make sure your binary fits. 
@@ -267,4 +273,3 @@ Select Xilinx Tools > Program Flash and use the programming tool to upload the a
 ```
 ./program_flash -f /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -offset 0 -flash_type qspi_single -cable type xilinx_tcf url TCP:localhost:12345 
 ```
-
