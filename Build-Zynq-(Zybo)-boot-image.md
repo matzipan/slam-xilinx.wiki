@@ -205,8 +205,10 @@ fi
 ## Build `initramfs`
 
 ```
-$ cd initramfs
-$ find . | cpio -H newc -o > ../initramfs.cpio
-$ cd ..
-$ cat initramfs.cpio | gzip > initramfs.igz
+cd /media/matzipan/Xilinx/project/rootfs
+find . | cpio -H newc -o > ../initramfs.cpio
+cd ..
+cat initramfs.cpio | gzip > initramfs.igz
+mkimage -A arm -T ramdisk -C gzip -d initramfs.igz uinitramfs.igz
 ```
+
