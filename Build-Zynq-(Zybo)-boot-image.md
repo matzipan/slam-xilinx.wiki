@@ -39,7 +39,9 @@ make && make install
  * Copy over `libstdc++.so.*`
 
 ## Configure `/etc`:
-  *MAKE SURE TO GIVE EXECUTE RIGHTS TO ALL SCRIPTS*
+  * Make sure you give execute rights to all scripts. 
+  * BusyBox will create a linuxrc symlink in your root folder, pointing to BusyBox itself. This is used as intialization for the `initrd` boot method. As this method uses `initramfs`, please rename this to init.
+
 ### `/etc/fstab`
 ```
 LABEL=/		/		    tmpfs	defaults	0 0
