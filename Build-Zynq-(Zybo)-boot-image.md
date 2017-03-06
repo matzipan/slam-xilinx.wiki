@@ -28,11 +28,15 @@ make xilinx_zynq_defconfig
 make uImage
 ```
 
+Path for build artefacts should be `arch/arm/boot`.
+
 # Compile device tree
 In the Xilinx Linux folder, run: 
 ```
 make ARCH=arm zynq-zybo.dtb
 ```
+
+Path for build artefact should be `arch/arm/boot/dts/zynq-zybo.dtb`.
 
 # Build RootFS
  * [Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
