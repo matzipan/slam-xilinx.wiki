@@ -200,3 +200,12 @@ if [ ! -z ${SSH_TTY} ]; then
    export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 fi
 ```
+
+## Build `initramfs`
+
+```
+$ cd initramfs
+$ find . | cpio -H newc -o > ../initramfs.cpio
+$ cd ..
+$ cat initramfs.cpio | gzip > initramfs.igz
+```
