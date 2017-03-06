@@ -238,3 +238,22 @@ cd ..
 cat initramfs.cpio | gzip > initramfs.igz
 mkimage -A arm -T ramdisk -C gzip -d initramfs.igz uinitramfs.igz
 ```
+
+# Build and flash the boot binary
+
+Create a file in your SDK project folder called `boot.bif`:
+```
+//arch = zynq; split = false; format = BIN
+the_ROM_image:
+{
+	[bootloader]/home/matzipan/workspace/fsbl/Debug/fsbl.elf
+	/media/matzipan/Xilinx/project/u-boot-xlnx/u-boot.elf
+	[offset=0x100000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
+	[offset=0x600000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/dts/zynq-zybo.dtb
+	[offset=0x620000]/media/matzipan/Xilinx/project/uinitramfs.igz
+}
+```
+
+In Xilinx SDK, select Xilinx Tools > Create Boot Image, and import the `bif` file created above. Select 
+an output path and then Create Image. Select Xilinx Tools > Program Flash and use the programming tool to upload the above binary to QSPI flash. The QSPI flash has a size of 16 MB, so make sure your binary fits. 
+
