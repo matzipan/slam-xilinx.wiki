@@ -29,8 +29,8 @@ make uImage
 
 # Build RootFS
  * [Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
-Note: for simplification, configure to not use /usr for Busybox.
- * Cross compile zmq: 
+Note: to make matters simpler, configure BusyBox to not use `/usr`.
+ * Cross compile `zmq`:
 ```
 ./configure  --host=arm-xilinx-linux-gnueabi --prefix=/media/matzipan/Xilinx/project/rootfs/ PKG_CONFIG_PATH=/media/matzipan/Xilinx/project/rootfs/lib/pkgconfig CPPFLAGS=-I/media/matzipan/Xilinx/project/rootfs/include LDFLAGS=-L/media/matzipan/Xilinx/project/rootfs/lib
 
