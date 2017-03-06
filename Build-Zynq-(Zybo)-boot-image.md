@@ -273,3 +273,8 @@ Select Xilinx Tools > Program Flash and use the programming tool to upload the a
 ```
 ./program_flash -f /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -offset 0 -flash_type qspi_single -cable type xilinx_tcf url TCP:localhost:12345 
 ```
+
+### XMD connect command
+```
+connect arm hw -cable type xilinx_tcf url TCP:localhost:12345
+```
