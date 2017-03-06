@@ -4,6 +4,8 @@
   * http://www.wiki.xilinx.com/Build+FSBL
   * http://www.wiki.xilinx.com/Build+and+Modify+a+Rootfs
   * http://www.wiki.xilinx.com/Build+U-Boot
+* Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh` for the `arm-xilinx-linux-gnueabi` GCC toolchain. The `arm-linux-gnueabihf` can be used as a replacement.
+
 
 # Build U-Boot bootloader
 * Use the [Xilinx U-Boot branch](https://github.com/Xilinx/u-boot-xlnx).
@@ -26,7 +28,6 @@ make uImage
 ```
 
 # Build RootFS
- * Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh`
  * [Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
 Note: for simplification, configure to not use /usr for Busybox.
  * Cross compile zmq: 
