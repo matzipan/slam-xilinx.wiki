@@ -235,8 +235,8 @@ You need to have `<path to u-boot-xlnx>/tools` in your `$PATH` variable: `export
 cd /media/matzipan/Xilinx/project/rootfs
 find . | cpio -H newc -o > ../initramfs.cpio
 cd ..
-cat initramfs.cpio | gzip > initramfs.igz
-mkimage -A arm -T ramdisk -C gzip -d initramfs.igz uinitramfs.igz
+cat initramfs.cpio | gzip > initramfs.cpio.gz
+mkimage -A arm -O linux -T ramdisk -C gzip -d initramfs.cpio.gz uinitramfs.cpio.gz
 ```
 
 # Build the boot binary
@@ -250,7 +250,7 @@ the_ROM_image:
     /media/matzipan/Xilinx/project/u-boot-xlnx/u-boot.elf
     [offset=0x100000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
     [offset=0x600000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/dts/zynq-zybo.dtb
-    [offset=0x620000]/media/matzipan/Xilinx/project/uinitramfs.igz
+    [offset=0x620000]/media/matzipan/Xilinx/project/uinitramfs.cpio.gz
 }
 ```
 
