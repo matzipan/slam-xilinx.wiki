@@ -28,6 +28,12 @@ make xilinx_zynq_defconfig
 make uImage
 ```
 
+# Compile device tree
+In the Xilinx Linux folder, run: 
+```
+make ARCH=arm zynq-zybo.dtb
+```
+
 # Build RootFS
  * [Build BusyBox and Dropbear](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
 Note: to make matters simpler, configure BusyBox to not use `/usr`.
@@ -211,4 +217,3 @@ cd ..
 cat initramfs.cpio | gzip > initramfs.igz
 mkimage -A arm -T ramdisk -C gzip -d initramfs.igz uinitramfs.igz
 ```
-
