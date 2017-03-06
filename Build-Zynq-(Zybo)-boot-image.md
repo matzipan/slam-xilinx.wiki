@@ -13,7 +13,17 @@
 * Under Ubuntu you'll need to install the `device-tree-compiler` package.
 ```
 make zynq_zybo_config
+make menuconfig
+``` 
+* In `menuconfig`, enable Boot Media > Support for booting from QSPI flash.
+
+```
 make 
+```
+
+Because of a bug in the Xilinx tools (it requires that all files have extensions), the `uboot` file, needs to be renamed into `uboot.elf`: 
+```
+mv uboot uboot.elf
 ```
 
 # Build Linux
@@ -26,6 +36,11 @@ export LOADADDR=0x2080000
 export CROSS_COMPILE="arm-xilinx-linux-gnueabi-"
 make xilinx_zynq_defconfig
 make uImage
+```
+
+Because of a bug in the Xilinx tools (it requires that all files have extensions), the `uImage` file, needs to be renamed into `uImage.bin`: 
+```
+mv arch/arm/boot/uImage arch/arm/boot/uImage.bin
 ```
 
 Path for build artefacts should be `arch/arm/boot`.
@@ -213,6 +228,8 @@ fi
 ```
 
 ## Build `initramfs`
+
+You need to have `<path to u-boot-xlnx>/tools` in your `$PATH` variable: `export PATH=<path to u-boot-xlnx>/tools:$PATH`
 
 ```
 cd /media/matzipan/Xilinx/project/rootfs
