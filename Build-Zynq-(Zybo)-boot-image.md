@@ -239,7 +239,7 @@ cat initramfs.cpio | gzip > initramfs.igz
 mkimage -A arm -T ramdisk -C gzip -d initramfs.igz uinitramfs.igz
 ```
 
-# Build and flash the boot binary
+# Build the boot binary
 
 Create a file in your SDK project folder called `boot.bif`:
 ```
@@ -255,5 +255,16 @@ the_ROM_image:
 ```
 
 In Xilinx SDK, select Xilinx Tools > Create Boot Image, and import the `bif` file created above. Select 
-an output path and then Create Image. Select Xilinx Tools > Program Flash and use the programming tool to upload the above binary to QSPI flash. The QSPI flash has a size of 16 MB, so make sure your binary fits. 
+an output path and then Create Image. 
+
+# Flash the binary to QSPI flash
+The QSPI flash has a size of 16 MB, so make sure your binary fits. 
+
+### The GUI way
+Select Xilinx Tools > Program Flash and use the programming tool to upload the above binary to QSPI flash. 
+
+### The command line way
+```
+./program_flash -f /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -offset 0 -flash_type qspi_single -cable type xilinx_tcf url TCP:localhost:12345 
+```
 
