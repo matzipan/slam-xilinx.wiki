@@ -231,16 +231,39 @@ if [ ! -z ${SSH_TTY} ]; then
 fi
 ```
 
-## Build `initramfs`
+## Build `initrd`
 
 You need to have `<path to u-boot-xlnx>/tools` in your `$PATH` variable: `export PATH=<path to u-boot-xlnx>/tools:$PATH`
 
+### Create ramdisk and allocate size
+
+The `count` value indicates how many blocks with size 1024 to allocate. In this case 18*1024*1024 is 18 MB.
+
 ```
-cd /media/matzipan/Xilinx/project/rootfs
-find . | cpio -H newc -o > ../initramfs.cpio
-cd ..
-cat initramfs.cpio | gzip > initramfs.cpio.gz
-mkimage -A arm -O linux -T ramdisk -C gzip -d initramfs.cpio.gz uinitramfs.cpio.gz
+dd if=/dev/zero of=ramdisk.image bs=1024 count=18432
+mke2fs -F ramdisk.image -L "ramdisk" -b 1024 -m 0
+tune2fs ramdisk.image -i 0
+chmod a+rwx ramdisk.image
+```
+
+### Mount and copy rootfs over
+
+The reason why I'm copying rootfs over is because I have built it in a separate directory before this step. However, you can build the rootfs directly in the mounted ramdisk folder.
+
+```
+chmod u+rwx ramdisk.image
+mkdir tmp_mnt/
+sudo mount -o loop ramdisk.image tmp_mnt/
+sudo chown matzipan:matzipan tmp_mnt
+cp -a /media/matzipan/Xilinx/project/rootfs/* tmp_mnt/
+sudo umount tmp_mnt
+```
+
+### Build ramdisk
+```
+gzip ramdisk.image
+export PATH=<path to u-boot-xlnx>/tools:$PATH
+mkimage -A arm -O linux -T ramdisk -C gzip -d ramdisk.image.gz uramdisk.image.gz
 ```
 
 # Build the boot binary
@@ -254,7 +277,7 @@ the_ROM_image:
     /media/matzipan/Xilinx/project/u-boot-xlnx/u-boot.elf
     [offset=0x100000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
     [offset=0x600000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/dts/zynq-zybo.dtb
-    [offset=0x620000]/media/matzipan/Xilinx/project/uinitramfs.cpio.gz
+    [offset=0x620000]/media/matzipan/Xilinx/project/uramdisk.image.gz
 }
 ```
 
