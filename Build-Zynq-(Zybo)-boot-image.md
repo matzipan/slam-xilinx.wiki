@@ -264,7 +264,7 @@ an output path and then Create Image.
 
 ### The command line way
 ```
-bootgen -image linux.bif -arch zynq -o /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -w on
+bootgen -image /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/linux.bif -arch zynq -o /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -w on
 ```
 
 # Flash the binary to QSPI flash
