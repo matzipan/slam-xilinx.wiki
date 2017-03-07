@@ -25,9 +25,9 @@ export CROSS_COMPILE="arm-xilinx-linux-gnueabi-"
 make 
 ```
 
-Because of a bug in the Xilinx tools (it requires that all files have extensions), the `uboot` file, needs to be renamed into `uboot.elf`: 
+Because of a bug in the Xilinx tools (it requires that all files have extensions), the `u-boot` file, needs to be renamed into `u-boot.elf`: 
 ```
-mv uboot uboot.elf
+mv u-boot u-boot.elf
 ```
 
 ## If you need a bigger ramdisk size
@@ -162,7 +162,7 @@ the_ROM_image:
     /media/matzipan/Xilinx/project/u-boot-xlnx/u-boot.elf
     [offset=0x100000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
     [offset=0x600000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/dts/zynq-zybo.dtb
-    [offset=0x620000]/media/matzipan/Xilinx/project/uramdisk.image.gz
+    [offset=0x620000]/media/matzipan/Xilinx/project/uarm_ramdisk.image.gz
 }
 ```
 
