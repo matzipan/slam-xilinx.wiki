@@ -91,7 +91,7 @@ index 655a033..0f6e98f 100644
  
         chosen {
 -               bootargs = "";
-+               bootargs = "ramdisk_size=18432";
++               bootargs = "ramdisk_size=24576";
                 stdout-path = "serial0:115200n8";
         };
 ```
