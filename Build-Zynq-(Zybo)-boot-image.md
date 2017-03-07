@@ -32,7 +32,7 @@ mv uboot uboot.elf
 
 ## If you need a bigger ramdisk size
 
-By default, u-boot is hardcoded to a maximum compressed ramdisk size (.image.gz) of 5.87 kB. The patch below describes how to increase the this limit. After the change, rebuilt u-boot.
+By default, u-boot is hardcoded to a maximum compressed ramdisk size (.image.gz) of 5.87 MB. The patch below describes how to increase the this limit. After the change, rebuilt u-boot.
 
 ```
 diff --git a/include/configs/zynq-common.h b/include/configs/zynq-common.h
@@ -76,6 +76,25 @@ make ARCH=arm zynq-zybo.dtb
 ```
 
 Path for build artefact should be `arch/arm/boot/dts/zynq-zybo.dtb`.
+
+## If you need a bigger ramdisk size
+
+By default, linux allocates a maximum initrd size of only a few megabytes. The patch below changes the device tree bootargs so that linux allocates more space for the initrd. After the change, rebuild the device tree.
+
+```
+diff --git a/arch/arm/boot/dts/zynq-zybo.dts b/arch/arm/boot/dts/zynq-zybo.dts
+index 655a033..0f6e98f 100644
+--- a/arch/arm/boot/dts/zynq-zybo.dts
++++ b/arch/arm/boot/dts/zynq-zybo.dts
+@@ -31,7 +31,7 @@
+        };
+ 
+        chosen {
+-               bootargs = "";
++               bootargs = "ramdisk_size=18432";
+                stdout-path = "serial0:115200n8";
+        };
+```
 
 # Build RootFS
 
