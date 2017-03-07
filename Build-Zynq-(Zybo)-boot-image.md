@@ -30,6 +30,26 @@ Because of a bug in the Xilinx tools (it requires that all files have extensions
 mv uboot uboot.elf
 ```
 
+## If you need a bigger ramdisk size
+
+By default, u-boot is hardcoded to a maximum compressed ramdisk size (.image.gz) of 5.87 kB. The patch below describes how to increase the this limit. After the change, rebuilt u-boot.
+
+```
+diff --git a/include/configs/zynq-common.h b/include/configs/zynq-common.h
+index 204b1ba..71c643f 100644
+--- a/include/configs/zynq-common.h
++++ b/include/configs/zynq-common.h
+@@ -214,7 +214,7 @@
+        "loadbootenv_addr=0x2000000\0" \
+        "kernel_size=0x500000\0"        \
+        "devicetree_size=0x20000\0"     \
+-       "ramdisk_size=0x5E0000\0"       \
++       "ramdisk_size=0x895440\0"      \
+        "boot_size=0xF00000\0"  \
+        "fdt_high=0x20000000\0" \
+        "initrd_high=0x20000000\0"      \
+```
+
 # Build Linux
 * Use the [Xilinx Linux branch](https://github.com/Xilinx/linux-xlnx), it has extra drivers and functions which haven't been merged in mainline. 
 ```
