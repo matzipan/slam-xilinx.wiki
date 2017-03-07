@@ -79,7 +79,7 @@ Path for build artefact should be `arch/arm/boot/dts/zynq-zybo.dtb`.
 
 ## If you need a bigger ramdisk size
 
-By default, linux allocates a maximum initrd size of only a few megabytes. The patch below changes the device tree bootargs so that linux allocates more space for the initrd. After the change, rebuild the device tree.
+By default, linux allocates a maximum initrd size of only a few MB (not sure how many but not enough for my usecase). The patch below changes the device tree bootargs so that linux allocates more space for the initrd. After the change, rebuild the device tree.
 
 ```
 diff --git a/arch/arm/boot/dts/zynq-zybo.dts b/arch/arm/boot/dts/zynq-zybo.dts
