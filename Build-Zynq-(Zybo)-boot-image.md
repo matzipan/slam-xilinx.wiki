@@ -237,7 +237,7 @@ You need to have `<path to u-boot-xlnx>/tools` in your `$PATH` variable: `export
 
 ### Create ramdisk and allocate size
 
-The `count` value indicates how many blocks with size 1024 to allocate. In this case 18*1024*1024 is 18 MB.
+The `count` value indicates how many blocks with size 1024 to allocate. In this case 18\*1024\*1024 is 18 MB.
 
 ```
 dd if=/dev/zero of=ramdisk.image bs=1024 count=18432
