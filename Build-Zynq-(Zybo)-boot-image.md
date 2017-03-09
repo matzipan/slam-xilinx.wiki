@@ -4,6 +4,7 @@
   * http://www.wiki.xilinx.com/Build+FSBL
   * http://www.wiki.xilinx.com/Build+and+Modify+a+Rootfs
   * http://www.wiki.xilinx.com/Build+U-Boot
+* [Kernel documentation on initrd and initramfs](https://www.kernel.org/doc/Documentation/filesystems/ramfs-rootfs-initramfs.txt)
 * [Info on kernel image vs zImage vs uImage](http://stackoverflow.com/questions/22322304/image-vs-zimage-vs-uimage)
 * Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh` for the `arm-xilinx-linux-gnueabi` GCC toolchain. The `arm-linux-gnueabihf` can be used as a replacement.
 
@@ -96,17 +97,19 @@ index 655a033..0f6e98f 100644
         };
 ```
 
-# Build RootFS
+# Build root file system
 
-## Prepare ramdisk
+* Follow [this](http://xilinx.wikidot.com/zynq-rootfs) tutorial on building BusyBox, copying over toolchain libraries, configuration and ramdisk image building. 
+* Follow [this](http://www.emcraft.com/som/secure-copy) tutorial on building dropbear for ssh. After you do `make install`, the `scp` binary will not get copied over, so you need to manually `cp scp /media/matzipan/Xilinx/project/rootfs/usr/bin/`. 
+* Extra info [here](http://wiki.beyondlogic.org/index.php?title=Cross_Compiling_BusyBox_for_ARM).
 
-Download the [ramdisk provided by Xilinx for arm](http://www.wiki.xilinx.com/Build+and+Modify+a+Rootfs).
+## Resize ramdisk
 
 In case the image is not big enough to hold all the files you need, resize it: 
 
 ```
-e2fsck -f arm_ramdisk.image
-resize2fs arm_ramdisk.image <new size in bytes>
+e2fsck -f rootfs.image
+resize2fs rootfs.image <new size in bytes>
 ```
 
 ### Mount ramdisk
@@ -114,9 +117,8 @@ resize2fs arm_ramdisk.image <new size in bytes>
 The reason why I'm copying rootfs over is because I have built it in a separate directory before this step. However, you can build the rootfs directly in the mounted ramdisk folder.
 
 ```
-chmod u+rwx arm_ramdisk.image
-mkdir tmp_mnt/
-sudo mount -o loop arm_ramdisk.image tmp_mnt/
+mkdir rootfs/
+sudo mount -o loop rootfs.image rootfs/
 ```
 
 ## Add the files you need to rootfs
@@ -126,18 +128,54 @@ sudo mount -o loop arm_ramdisk.image tmp_mnt/
 
 make && make install
 ```
- * Copy over `libstdc++.so.*`
-
+## Add a work directory to `fstab`
 Add the following line to `/etc/fstab`:
 ```
 none        /app        tmpfs   size=256m   0 
 ```
 
-Add the follwing line in `/etc/init.d/rcS`:
+## Example `/etc/init.d/rcS` file
 ```
-echo "++ Configure static IP 144.32.175.214"
+#!/bin/sh
+
+echo "Starting rcS..."
+
+echo "++ Setting hostname"
+hostname "zybo-rts"
+
+echo "++ Mounting filesystem"
+mount -a
+
+echo "++ Setting up mdev"
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+mdev -s
+
+echo "++ Setting up pts"
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+
+echo "++ Configuring MAC address"
 ifconfig eth0 down
-ifconfig eth0 144.32.175.214 up
+ifconfig eth0 hw ether 00:0A:35:FF:00:01
+#ifconfig eth0 144.32.175.214 up
+ifconfig eth0 up
+
+echo "++ Starting DHCP daemon"
+udhcpc -b -s /etc/dhcp/update.sh
+
+echo "++ Starting telnet daemon"
+telnetd -l /bin/sh
+
+echo "++ Starting http daemon"
+httpd -h /var/www
+
+echo "++ Starting ftp daemon"
+tcpsvd 0:21 ftpd ftpd -w /&
+
+echo "++ Starting dropbear (ssh) daemon"
+dropbear
+
+echo "rcS Complete"
 ```
 
 ## Unmount and build initrd
@@ -145,10 +183,10 @@ ifconfig eth0 144.32.175.214 up
 You need to have `<path to u-boot-xlnx>/tools` in your `$PATH` variable: `export PATH=<path to u-boot-xlnx>/tools:$PATH`
 
 ```
-sudo umount tmp_mnt
-gzip arm_ramdisk.image
+sudo umount rootfs
+gzip rootfs.image
 export PATH=<path to u-boot-xlnx>/tools:$PATH
-mkimage -A arm -O linux -T ramdisk -C gzip -d arm_ramdisk.image.gz uarm_ramdisk.image.gz
+mkimage -A arm -O linux -T ramdisk -C gzip -d rootfs.image.gz urootfs.image.gz
 ```
 
 # Build the boot binary
@@ -162,7 +200,7 @@ the_ROM_image:
     /media/matzipan/Xilinx/project/u-boot-xlnx/u-boot.elf
     [offset=0x100000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
     [offset=0x600000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/dts/zynq-zybo.dtb
-    [offset=0x620000]/media/matzipan/Xilinx/project/uarm_ramdisk.image.gz
+    [offset=0x620000]/media/matzipan/Xilinx/project/urootfs.image.gz
 }
 ```
 
