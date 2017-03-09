@@ -178,6 +178,18 @@ dropbear
 echo "rcS Complete"
 ```
 
+## Build GDB server
+
+Grab the latest [binutils](https://www.gnu.org/software/binutils/) source. 
+
+```
+cd gdb/gdbserver
+./configure --host=arm-linux-gnueabi
+make
+```
+
+Then add the `gdbserver` binary to the rootfs.
+
 ## Unmount and build initrd
 
 You need to have `<path to u-boot-xlnx>/tools` in your `$PATH` variable: `export PATH=<path to u-boot-xlnx>/tools:$PATH`
