@@ -13,6 +13,10 @@ rst -srst
 source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh
 cmake -DCMAKE_TOOLCHAIN_FILE=../crosscompile-zynq.cmake -DROOTFS=/media/matzipan/Xilinx/project/rootfs -DBUILD_GUI=off -DCMAKE_BUILD_TYPE=Debug -DJACOBIAN_ACCELERATOR=on -DHLS_PROJECT=/home/matzipan/Workspace/project/zynq-slam/jacobian-accelerator/jacobian-accelerator/ ..
 make
+
+scp slam-backend ../data/example_webmap* root@zybo-rts:/app
+ssh -L 9999:144.32.175.214:9999 -R 4242:0.0.0.0:4242 az579@rts009.cs.york.ac.uk
+
 ```
 
 ### Toolchain
