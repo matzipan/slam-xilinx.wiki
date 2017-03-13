@@ -16,9 +16,10 @@ make
 
 scp src/backend/slam-backend ../data/example_webmap* root@zybo-rts:/app
 ssh -L 9999:144.32.175.214:9999 -R 4242:0.0.0.0:4242 az579@rts009.cs.york.ac.uk
-``
+```
 
 ### Remote debugging
+
 ```
 gdbserver 0.0.0.0:9999 ./slam-backend -m example_webmap.mat -method FAST2
 
