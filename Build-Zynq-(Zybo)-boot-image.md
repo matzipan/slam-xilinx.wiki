@@ -208,7 +208,7 @@ Create a file in your SDK project folder called `boot.bif`:
 //arch = zynq; split = false; format = BIN
 the_ROM_image:
 {
-    [bootloader]/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/fsbl/Debug/fsbl.elf
+    [bootloader]/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/fsbl/executable.elf
     /media/matzipan/Xilinx/project/u-boot-xlnx/u-boot.elf
     [offset=0x100000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
     [offset=0x600000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/dts/zynq-zybo.dtb
