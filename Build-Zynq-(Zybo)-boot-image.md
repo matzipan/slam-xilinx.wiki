@@ -89,9 +89,21 @@ Unfortunately, ethernet doesn't work with the customly generated device tree for
 	};
 ```  
 
+## Userspace I/O (UIO) drivers
+
+An easy way to control your FPGA devices from userspace is through the UIO kernel mechanism. To use it, [after this change](https://github.com/Xilinx/linux-xlnx/commit/7ebd62dbc727ef343b07c01c852a15fc4d9cc9e5), add the following argument to your kernel bootargs: 
+```
+uio_pdrv_genirq.of_id="generic-uio"
+```  
+Then in your device's definition in `pl.dtsi`, replace the `compatible` parameter with the string `"generic-uio"`, like so:
+```
+toplevel_0: toplevel@43c00000 {
+			compatible = "generic-uio";
+```
+
 ## If you need a bigger ramdisk size
 
-By default, linux allocates a maximum initrd size of only a few MB (not sure how many but not enough for my usecase). The patch below changes the device tree bootargs so that linux allocates more space for the initrd. After the change, rebuild the device tree.
+By default, Linux allocates a maximum initrd size of only a few MB (not sure how many but not enough for my usecase). The patch below changes the device tree bootargs so that linux allocates more space for the initrd. After the change, rebuild the device tree.
 
 ```
 diff --git a/arch/arm/boot/dts/zynq-zybo.dts b/arch/arm/boot/dts/zynq-zybo.dts
