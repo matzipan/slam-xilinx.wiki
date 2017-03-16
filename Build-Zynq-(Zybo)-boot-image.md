@@ -241,6 +241,28 @@ the_ROM_image:
 }
 ```
 
+The partition table above moves the uImage, device tree and rootfs addresses from their defaults, `0x100000`, `0x600000` and `0x620000`. This means that you will need to patch U-Boot to load from the new addresses using the following patch:
+```
+diff --git a/include/configs/zynq-common.h b/include/configs/zynq-common.h
+index 204b1ba..7186af5 100644
+--- a/include/configs/zynq-common.h
++++ b/include/configs/zynq-common.h
+@@ -240,10 +240,10 @@
+                "bootm ${kernel_load_address} ${ramdisk_load_address} ${devicetree_load_address}\0" \
+        "qspiboot=echo Copying Linux from QSPI flash to RAM... && " \
+                "sf probe 0 0 0 && " \
+-               "sf read ${kernel_load_address} 0x100000 ${kernel_size} && " \
+-               "sf read ${devicetree_load_address} 0x600000 ${devicetree_size} && " \
++               "sf read ${kernel_load_address} 0x300000 ${kernel_size} && " \
++               "sf read ${devicetree_load_address} 0x700000 ${devicetree_size} && " \
+                "echo Copying ramdisk... && " \
+-               "sf read ${ramdisk_load_address} 0x620000 ${ramdisk_size} && " \
++               "sf read ${ramdisk_load_address} 0x720000 ${ramdisk_size} && " \
+                "bootm ${kernel_load_address} ${ramdisk_load_address} ${devicetree_load_address}\0" \
+        "uenvboot=" \
+                "if run loadbootenv; then " \
+```
+
 ### The GUI way
 In Xilinx SDK, select Xilinx Tools > Create Boot Image, and import the `bif` file created above. Select 
 an output path and then Create Image. 
