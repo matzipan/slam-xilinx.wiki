@@ -4,6 +4,7 @@
   * http://www.wiki.xilinx.com/Build+FSBL
   * http://www.wiki.xilinx.com/Build+and+Modify+a+Rootfs
   * http://www.wiki.xilinx.com/Build+U-Boot
+  * http://www.wiki.xilinx.com/Build+Device+Tree+Blob
 * [Kernel documentation on initrd and initramfs](https://www.kernel.org/doc/Documentation/filesystems/ramfs-rootfs-initramfs.txt)
 * [Info on kernel image vs zImage vs uImage](http://stackoverflow.com/questions/22322304/image-vs-zimage-vs-uimage)
 * Always `source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh` for the `arm-xilinx-linux-gnueabi` GCC toolchain. The `arm-linux-gnueabihf` can be used as a replacement.
@@ -80,7 +81,7 @@ make ARCH=arm zynq-zybo.dtb
 Path for build artefact should be `arch/arm/boot/dts/zynq-zybo.dtb`.
 
 ## Custom device tree
-However, this device tree will not contain entries for the devices in the programmable logic. Use [this tutorial](http://www.wiki.xilinx.com/x-Task%20Description-Creating%20a%20Device%20Tree%20Source%20(.dts/.dtsi)%20files%20(Vivado%202014.2%20onwards) and generate a custom device tree from your hardware definition. 
+However, this device tree will not contain entries for the devices in the programmable logic. Use [this tutorial](http://www.wiki.xilinx.com/Build+Device+Tree+Blob) and generate a custom device tree from your hardware definition. 
 
 Unfortunately, ethernet doesn't work with the customly generated device tree for Zybo. To fix this, in the file `pcw.dtsi`, at the end of the `&gem0 {` entry, add the following: 
 ```
