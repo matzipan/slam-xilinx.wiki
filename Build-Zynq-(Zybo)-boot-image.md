@@ -71,12 +71,23 @@ mv arch/arm/boot/uImage arch/arm/boot/uImage.bin
 Path for build artefacts should be `arch/arm/boot`.
 
 # Compile device tree
-In the Xilinx Linux folder, run: 
+## Basic device tree
+You can compile a basic device tree by running the following command in the linux-xlnx folder: 
 ```
 make ARCH=arm zynq-zybo.dtb
 ```
 
 Path for build artefact should be `arch/arm/boot/dts/zynq-zybo.dtb`.
+
+## Custom device tree
+However, this device tree will not contain entries for the devices in the programmable logic. Use [this tutorial](http://www.wiki.xilinx.com/x-Task%20Description-Creating%20a%20Device%20Tree%20Source%20(.dts/.dtsi)%20files%20(Vivado%202014.2%20onwards) and generate a custom device tree from your hardware definition. 
+
+Unfortunately, ethernet doesn't work with the customly generated device tree for Zybo. To fix this, in the file `pcw.dtsi`, at the end of the `&gem0 {` entry, add the following: 
+```
+	ethernet_phy: ethernet-phy@0 {
+		reg = <0>;
+	};
+```  
 
 ## If you need a bigger ramdisk size
 
