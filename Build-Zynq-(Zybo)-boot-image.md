@@ -227,7 +227,7 @@ mkimage -A arm -O linux -T ramdisk -C gzip -d rootfs.image.gz urootfs.image.gz
 
 # Build the boot binary
 
-Create a file in your SDK project folder called `boot.bif`:
+Create a file in your SDK project folder called `qspi.bif`:
 ```
 //arch = zynq; split = false; format = BIN
 the_ROM_image:
@@ -269,7 +269,7 @@ an output path and then Create Image.
 
 ### The command line way
 ```
-bootgen -image /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/linux.bif -arch zynq -o /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -w on
+bootgen -image /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/qspi.bif -arch zynq -o /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/BOOT.bin -w on
 ```
 
 # Flash the binary to QSPI flash
