@@ -209,11 +209,11 @@ Create a file in your SDK project folder called `boot.bif`:
 the_ROM_image:
 {
     [bootloader]/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/fsbl/executable.elf
-    /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/design_1_wrapper.bit
+    /home/matzipan/Workspace/project/zynq-slam/vivado/vivado.runs/impl_1/design_1_wrapper.bit
     /media/matzipan/Xilinx/project/u-boot-xlnx/u-boot.elf
-    [offset=0x100000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
-    [offset=0x600000]/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/zynq-dts/zynq-dts.dtb
-    [offset=0x620000]/media/matzipan/Xilinx/project/urootfs.image.gz
+    [offset=0x300000]/media/matzipan/Xilinx/project/linux-xlnx/arch/arm/boot/uImage.bin
+    [offset=0x700000]/home/matzipan/Workspace/project/zynq-slam/vivado/vivado.sdk/zynq-dts/zynq-dts.dtb
+    [offset=0x720000]/media/matzipan/Xilinx/project/urootfs.image.gz
 }
 ```
 
