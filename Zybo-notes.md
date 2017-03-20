@@ -32,6 +32,12 @@ continue
 ### Toolchain
 `arm-xilinx-linux-gnueabi-`
 
+### Build nanomsg
+
+```
+cmake -DCMAKE_TOOLCHAIN_FILE=../crosscompile-zynq.cmake -DROOTFS=/media/matzipan/Xilinx/project/rootfs -DCMAKE_INSTALL_PREFIX=/media/matzipan/Xilinx/project/rootfs .. 
+```
+
 
 ### XMD connect command
 ```
