@@ -183,6 +183,7 @@ ifconfig eth0 down
 ifconfig eth0 hw ether 00:0A:35:FF:00:01
 #ifconfig eth0 144.32.175.214 up
 ifconfig eth0 up
+ifconfig lo up
 
 echo "++ Starting DHCP daemon"
 udhcpc -b -s /etc/dhcp/update.sh
