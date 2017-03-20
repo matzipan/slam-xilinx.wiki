@@ -15,7 +15,7 @@ cmake -DCMAKE_TOOLCHAIN_FILE=../crosscompile-zynq.cmake -DROOTFS=/media/matzipan
 make
 
 scp src/backend/slam-backend ../data/example_webmap* root@zybo-rts:/app
-ssh -L 9999:144.32.175.214:9999 -R 4242:0.0.0.0:4242 az579@rts009.cs.york.ac.uk
+ssh -L 9999:127.0.0.1:9999 -R 4242:0.0.0.0:4242 root@zybo-rts
 ```
 
 ### Remote debugging
