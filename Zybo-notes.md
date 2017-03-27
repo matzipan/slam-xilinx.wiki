@@ -11,7 +11,7 @@ rst -srst
 ### Cross compile backend
 ```
 source /media/matzipan/Xilinx/software/SDK/2016.2/settings64.sh
-cmake -DCMAKE_TOOLCHAIN_FILE=../crosscompile-zynq.cmake -DROOTFS=/media/matzipan/Xilinx/project/rootfs -DBUILD_GUI=off -DCMAKE_BUILD_TYPE=Debug -DJACOBIAN_ACCELERATOR=on -DHLS_PROJECT=/home/matzipan/Workspace/project/zynq-slam/jacobian-accelerator/jacobian-accelerator/ ..
+cmake -DCMAKE_TOOLCHAIN_FILE=../crosscompile-zynq.cmake -DROOTFS=/media/matzipan/Xilinx/project/rootfs -DBUILD_GUI=off -DCMAKE_BUILD_TYPE=Debug -DJACOBIAN_ACCELERATOR=on -DMULTIPARTICLE=on -DHLS_PROJECT=/home/matzipan/Workspace/project/zynq-slam/jacobian-accelerator/jacobian-accelerator/ ..
 make
 
 scp src/backend/slam-backend ../data/example_webmap* root@zybo-rts:/app
